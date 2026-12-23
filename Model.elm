@@ -1,6 +1,6 @@
 module Model exposing (..)
 
-import Http exposing (..)
+import Http
 
 type alias Model =
  {

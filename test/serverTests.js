@@ -1,24 +1,35 @@
-var server = require('../server'),
-    assert = require('assert'),
-    http = require('http');
+var app = require("../server"),
+    assert = require("assert"),
+    http = require("http");
 
-var port = process.env.PORT || 1337;
+describe("Server", function () {
+    var server;
+    var port;
 
-describe('server', function () {
-    before(function () {
-        server.listen(port)
-    });
-
-    after(function () {
-        server.close();
-    });
-});
-
-describe('Server status and Message', function () {
-    it('status response should be equal 200', function (done) {
-        http.get('http://localhost:'+port+'/start', function (response) {
-            assert.equal(response.statusCode, 200);
+    before(function (done) {
+        server = app.listen(0, function () {
+            port = server.address().port;
             done();
         });
+    });
+
+    after(function (done) {
+        server.close(done);
+    });
+
+    it("GET /start should respond with status 200 and the initial game state", function (done) {
+        http.get("http://localhost:" + port + "/start", function (response) {
+            assert.equal(response.statusCode, 200);
+            var body = "";
+            response.on("data", function (chunk) {
+                body += chunk;
+            });
+            response.on("end", function () {
+                var gameState = JSON.parse(body);
+                assert.equal(gameState.currentPlayer, "white");
+                assert.equal(gameState.pieces.length, 32);
+                done();
+            });
+        }).on("error", done);
     });
 });

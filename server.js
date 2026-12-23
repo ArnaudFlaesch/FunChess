@@ -3,7 +3,14 @@ var app = express();
 const WebSocket = require("ws");
 
 var portNumber = process.env.PORT || 1337;
-const wss = new WebSocket.Server({port: 2337, path: "/movePawn"});
+
+app.get("/", function (request, resource) {
+    resource.sendFile("index.html", {root: __dirname});
+});
+app.get("/elm.js", function (request, resource) {
+    resource.sendFile("elm.js", {root: __dirname});
+});
+app.use("/images", express.static(__dirname + "/images"));
 
 var currentNumberOfPlayers = 0;
 var currentPlayerColor = "white";
@@ -79,25 +86,37 @@ app.get("/start", function (request, resource) {
     resource.send(JSON.stringify({"winner": "", "currentPlayer": currentPlayerColor, "playerColor": playerColor, "pieces": pieces}));
 });
 
-wss.on("connection", function connection(ws) {
-    ws.on("message", function incoming(data) {
-        var data = JSON.parse(data);
-        removePieceFromList(data.pawn.positionX, data.pawn.positionY);
-        removePieceFromList(data.destinationX, data.destinationY);
-        data.pawn.positionX = data.destinationX;
-        data.pawn.positionY = data.destinationY;
-        pieces.push(data.pawn);
-        var winner = "";
-        if (!searchIfKingIsStillAlive(switchPlayers())) {
-            winner = currentPlayerColor;
-        }
-        currentPlayerColor = switchPlayers();
-        wss.clients.forEach(function each(client) {
-            if (client.readyState === WebSocket.OPEN) {
-                client.send(JSON.stringify({"winner": winner, "currentPlayer": currentPlayerColor, "playerColor": currentPlayerColor, "pieces": pieces}));
+function startWebSocketServer() {
+    const wss = new WebSocket.WebSocketServer({port: 2337, path: "/movePawn"});
+
+    wss.on("connection", function connection(ws) {
+        ws.on("message", function incoming(message) {
+            var data = JSON.parse(message.toString());
+            removePieceFromList(data.pawn.positionX, data.pawn.positionY);
+            removePieceFromList(data.destinationX, data.destinationY);
+            data.pawn.positionX = data.destinationX;
+            data.pawn.positionY = data.destinationY;
+            pieces.push(data.pawn);
+            var winner = "";
+            if (!searchIfKingIsStillAlive(switchPlayers())) {
+                winner = currentPlayerColor;
             }
+            currentPlayerColor = switchPlayers();
+            wss.clients.forEach(function each(client) {
+                if (client.readyState === WebSocket.OPEN) {
+                    client.send(JSON.stringify({"winner": winner, "currentPlayer": currentPlayerColor, "playerColor": currentPlayerColor, "pieces": pieces}));
+                }
+            });
         });
     });
-});
+    return wss;
+}
 
-app.listen(portNumber);
+if (require.main === module) {
+    startWebSocketServer();
+    app.listen(portNumber, function () {
+        console.log("FunChess : ouvrez http://localhost:" + portNumber + " dans deux onglets pour jouer.");
+    });
+}
+
+module.exports = app;

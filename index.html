@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>FunChess</title>
+    <script src="elm.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+    const app = Elm.Main.init({node: document.getElementById("app")});
+    const socket = new WebSocket("ws://localhost:2337/movePawn");
+
+    socket.addEventListener("message", (event) => app.ports.receiveGameState.send(event.data));
+    app.ports.sendMove.subscribe((move) => socket.send(move));
+</script>
+</body>
+</html>
