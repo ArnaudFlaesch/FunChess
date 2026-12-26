@@ -30,13 +30,13 @@ Pour une nouvelle partie, redémarrez le serveur.
 
 ## Commandes
 
-| Commande | Rôle |
-|---|---|
-| `npm run build` | Compile le client Elm dans `elm.js` |
-| `npm start` | Compile le client puis démarre le serveur |
-| `npm test` | Lance les tests du serveur (Mocha) |
+| Commande        | Rôle                                      |
+| --------------- | ----------------------------------------- |
+| `npm run build` | Compile le client Elm dans `elm.js`       |
+| `npm start`     | Compile le client puis démarre le serveur |
+| `npm test`      | Lance les tests du serveur (Mocha)        |
 
 ## Architecture
 
-- **Client** (`Main.elm`, `Model.elm`, `Grid.elm`, `Server.elm`) : application Elm 0.19 qui affiche l'échiquier et calcule les déplacements possibles. `index.html` charge le client et relie ses ports au WebSocket.
+- **Client** (`src/`) : application Elm 0.19 qui affiche l'échiquier et calcule les déplacements possibles. `index.html` charge le client et relie ses ports au WebSocket.
 - **Serveur** (`server.js`) : Express sert le client et l'état initial de la partie (`GET /start`) sur le port 1337. Un serveur WebSocket (port 2337, chemin `/movePawn`) reçoit chaque coup et diffuse le nouvel état aux deux joueurs.

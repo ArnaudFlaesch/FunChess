@@ -1,14 +1,16 @@
 {
   "name": "funchess",
   "author": "Arnaud Flaesch",
-  "version": "1.0.0",
-  "description": "Jeu d'échecs fonctionnel.",
+  "version": "2.0.0",
+  "description": "Jeu d'échecs en programmation fonctionnelle",
   "homepage": "http://arnaudflaesch.github.io/",
   "private": true,
   "scripts": {
-    "build": "elm make Main.elm --output=elm.js",
+    "build": "elm make src/Main.elm --output=elm.js",
     "start": "npm run build && node server.js",
-    "test": "mocha --recursive test --exit"
+    "test": "mocha --recursive test --exit",
+    "code:check": "prettier . --check",
+    "code:format": "prettier . --write"
   },
   "dependencies": {
     "express": "5.3.0",
@@ -16,7 +18,8 @@
   },
   "devDependencies": {
     "elm": "0.19.3-0",
-    "mocha": "12.0.3"
+    "mocha": "12.0.3",
+    "prettier": "3.10.3"
   },
   "engines": {
     "node": "26.x"

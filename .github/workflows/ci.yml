@@ -31,6 +31,9 @@ jobs:
         # The Elm compiler comes from a platform-specific optional dependency, so no install script is needed
         run: npm ci --ignore-scripts
 
+      - name: Lint
+        run: npm run code:check
+
       - name: Build
         run: npm run build
 
