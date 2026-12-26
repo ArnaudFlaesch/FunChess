@@ -8,7 +8,7 @@ Jeu d'échecs à deux joueurs codé en programmation fonctionnelle, avec [Elm](h
 
 - [Node.js](https://nodejs.org/) 26
 
-Le compilateur Elm est installé avec les dépendances npm : aucune installation globale n'est nécessaire.
+Le compilateur Elm et elm-format sont installés avec les dépendances npm : aucune installation globale n'est nécessaire.
 
 ## Installation
 
@@ -30,13 +30,21 @@ Pour une nouvelle partie, redémarrez le serveur.
 
 ## Commandes
 
-| Commande        | Rôle                                      |
-| --------------- | ----------------------------------------- |
-| `npm run build` | Compile le client Elm dans `elm.js`       |
-| `npm start`     | Compile le client puis démarre le serveur |
-| `npm test`      | Lance les tests du serveur (Mocha)        |
+| Commande              | Rôle                                                        |
+| --------------------- | ----------------------------------------------------------- |
+| `npm run build`       | Compile le client Elm dans `elm.js`                         |
+| `npm start`           | Compile le client puis démarre le serveur                   |
+| `npm test`            | Lance les tests du serveur (Mocha)                          |
+| `npm run code:check`  | Vérifie le formatage des fichiers non Elm (Prettier)        |
+| `npm run code:format` | Formate les fichiers non Elm (Prettier)                     |
+| `npm run elm:check`   | Vérifie le formatage des modules Elm de `src/` (elm-format) |
+| `npm run elm:format`  | Formate les modules Elm de `src/` (elm-format)              |
+
+L'intégration continue (GitHub Actions) vérifie le formatage, compile le client et lance les tests à chaque pull request et à chaque push sur `master`.
 
 ## Architecture
 
 - **Client** (`src/`) : application Elm 0.19 qui affiche l'échiquier et calcule les déplacements possibles. `index.html` charge le client et relie ses ports au WebSocket.
 - **Serveur** (`server.js`) : Express sert le client et l'état initial de la partie (`GET /start`) sur le port 1337. Un serveur WebSocket (port 2337, chemin `/movePawn`) reçoit chaque coup et diffuse le nouvel état aux deux joueurs.
+- **Tests** (`test/`) : tests Mocha du serveur.
+- **Images** (`images/`) : cases de l'échiquier et pièces des deux joueurs.
