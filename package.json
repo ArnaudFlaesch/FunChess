@@ -10,7 +10,9 @@
     "start": "npm run build && node server.js",
     "test": "mocha --recursive test --exit",
     "code:check": "prettier . --check",
-    "code:format": "prettier . --write"
+    "code:format": "prettier . --write",
+    "elm:check": "elm-format src --validate",
+    "elm:format": "elm-format src --yes"
   },
   "dependencies": {
     "express": "5.3.0",
@@ -18,6 +20,7 @@
   },
   "devDependencies": {
     "elm": "0.19.3-0",
+    "elm-format": "0.8.8",
     "mocha": "12.0.3",
     "prettier": "3.10.3"
   },

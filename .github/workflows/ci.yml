@@ -32,7 +32,9 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Lint
-        run: npm run code:check
+        run: |
+          npm run code:check
+          npm run elm:check
 
       - name: Build
         run: npm run build
